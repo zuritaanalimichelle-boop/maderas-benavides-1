@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maderas Benavides - Catálogo Profesional</title>
+
+  <!-- Fuente moderna e íconos -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+     :root{
+      --principal:#16163b;
+      --principal-claro: #191a4b;
+      --fondo:#e8dfd0;
+      --texto:#333;
+      --dorado:#b68a4a;
+      --accent:#cfb891;
+    }
+
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+      font-family:'Inter',sans-serif;
+    }
+
+    body{
+      background:var(--fondo);
+      color:var(--texto);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      scroll-behavior:smooth;
+    }
+
+    /* ===== HEADER ===== */
+    header{
+      position:fixed;
+      left:0;
+      top:0;
+      width:100%;
+      background:linear-gradient(180deg, rgba(41,35,70,0.98), rgba(41,35,70,0.95));
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:12px 28px;
+      z-index:1200;
+      box-shadow:0 6px 20px rgba(0,0,0,0.2);
+    }
+
+    .logo-container {
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .logo-container img {
+      height:54px;
+      border-radius:6px;
+      object-fit:cover;
+    }
+    header h1 {
+      font-size:1.05rem;
+      letter-spacing:0.6px;
+      font-weight:700;
+    }
+
+    nav a{
+      color:#fff;
+      text-decoration:none;
+      margin:0 12px;
+      padding:8px 12px;
+      border-radius:30px;
+      font-weight:600;
+      transition:all .22s;
+    }
+    nav a:hover {
+      background:rgba(255,255,255,0.06);
+      transform:translateY(-3px);
+    }
+
+    main { 
+      margin-top:86px;
+    }
+
+    /* ===== PORTADA (HERO) ===== */
+    .portada {
+      width:100%;
+      height:95vh;
+      position:relative;
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:flex-start;
+    }
+    .portada img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+    .portada::after {
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(90deg, rgba(0,0,0,0.35), rgba(0,0,0,0.25));
+    }
+
+    .hero-contenido{
+      position:absolute;
+      left:6%;
+      bottom:8%;
+      z-index:5;
+      color:#fff;
+      max-width:640px;
+      background:rgba(0,0,0,0.48);
+      padding:26px;
+      border-radius:10px;
+      backdrop-filter:blur(2px);
+      box-shadow:0 10px 30px rgba(0,0,0,0.35);
+    }
+    .hero-contenido h1 {
+      font-size:2rem;
+      margin-bottom:10px;
+      line-height:1.05;
+    }
+    .hero-contenido p {
+      font-size:1.05rem;
+      opacity:0.95;
+    }
+
+    /* ===== BOTONES INICIO ===== */
+    .botones-inicio {
+      display:flex;
+      justify-content:center;
+      gap:26px;
+      padding:36px 20px;
+      background:transparent;
+      flex-wrap:wrap;
+    }
+    .boton-catalogo {
+      width:280px;
+      background:#fff;
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow:0 12px 26px rgba(0,0,0,0.12);
+      cursor:pointer;
+      transition:transform .22s,box-shadow .22s;
+      text-align:center;
+      display:inline-block;
+      text-decoration:none;
+    }
+    .boton-catalogo:hover {
+      transform:translateY(-8px);
+      box-shadow:0 22px 40px rgba(0,0,0,0.18);
+    }
+    .boton-catalogo img {
+      width:100%;
+      height:170px;
+      object-fit:cover;
+      display:block;
+    }
+    .boton-catalogo p {
+      background:var(--principal);
+      color:#fff;
+      padding:12px;
+      font-weight:700;
+      margin:0;
+    }
+
+    /* ===== CATÁLOGOS INTERNOS ===== */
+    .catalogo {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:30px;
+      padding:24px 50px 60px;
+    }
+    .producto {
+      background:#fff;
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow:0 8px 20px rgba(0,0,0,0.08);
+      transition:transform .22s;
+    }
+    .producto:hover {
+      transform:translateY(-8px);
+    }
+    .producto img {
+      width:100%;
+      height:320px;
+      object-fit:cover;
+      display:block;
+    }
+    .info-producto {
+      padding:18px;
+      text-align:center;
+    }
+    .info-producto h3 {
+      color:var(--dorado);
+      margin-bottom:8px;
+      font-size:1.15rem;
+    }
+    .info-producto p {
+      color:#555;
+      font-size:0.98rem;
+      margin:6px 0;
+    }
+
+    /* ===== MISIÓN Y VISIÓN ===== */
+    .mision-vision {
+      display:flex;
+      gap:28px;
+      padding:28px 50px;
+      background:transparent;
+      justify-content:center;
+    }
+    .caja { 
+      flex:1;
+      background:#fff;
+      padding:20px;
+      border-left:6px solid var(--principal);
+      border-radius:8px;
+      box-shadow:0 8px 18px rgba(0,0,0,0.06);
+    }
+    .caja h3{
+      color:var(--principal);
+      margin-bottom:10px;
+    }
+    .caja p{
+      line-height:1.5;
+      color:#444;
+    }
+
+    /* ===== NOSOTROS ===== */
+    #nosotros {
+      display:none;
+      padding:30px 50px;
+    }
+    .info-nosotros {
+      background:#fff;
+      padding:22px;
+      border-radius:10px;
+      box-shadow:0 8px 18px rgba(0,0,0,0.06);
+      max-width:900px;
+      margin:0 auto;
+    }
+    .info-nosotros h2 { 
+      color:var(--principal); 
+      margin-bottom:10px;
+     }
+    .info-nosotros p {
+       margin:6px 0; 
+       line-height:1.6; 
+       color:#444;
+       }
+    .mapa {
+      flex:1;
+    }
+    .mapa iframe{
+      width:100%;
+      height:300px;
+      border-radius:10px;
+      border:0;
+      box-shadow:0 8px 20px rgba(0,0,0,0.1);
+    }
+    
+    /* ===== FOOTER ===== */
+    footer {
+      background:var(--principal);
+      color:#fff;
+      padding:24px 20px;
+      margin-top:40px;
+      text-align:center;
+    }
+    .redes {
+      display:flex;
+      gap:18px;
+      justify-content:center;
+      margin-top:8px;
+    }
+    .redes a {
+      color:#fff;
+      font-size:1.4rem;
+      transition:transform .18s;
+    }
+    .redes a:hover {
+      transform:scale(1.15);
+      color:var(--principal-claro);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width:680px){
+      .boton-catalogo { width:92%; }
+      .mision-vision { flex-direction:column; }
+      .catalogo { grid-template-columns:1fr; padding:18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="logo-container">
+      <img src="imagenes/img1.jpeg" alt="Logo Maderas Benavides">
+      <h1>MADERAS BENAVIDES</h1>
+    </div>
+    <nav>
+      <a href="#" onclick="mostrarSeccion('inicio')">Inicio</a>
+      <a href="#" onclick="mostrarSeccion('pisosCatalogo')">Pisos</a>
+      <a href="#" onclick="mostrarSeccion('puertasCatalogo')">Puertas</a>
+      <a href="#" onclick="mostrarSeccion('otrosCatalogo')">Otros</a>
+      <a href="#" onclick="mostrarSeccion('nosotros')">Nosotros</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== INICIO ===== -->
+    <section id="inicio">
+      <div class="portada">
+        <img src="imagenes/img67.jpeg" alt="Portada Maderas Benavides">
+        <div class="hero-contenido">
+          <h1>Maderas de Calidad para Construcciones de Confianza</h1>
+          <p>Productos seleccionados, acabados profesionales y asesoría especializada para proyectos residenciales y comerciales.</p>
+        </div>
+      </div>
+
+      <div class="mision-vision">
+        <div class="caja">
+          <h3>MISIÓN</h3>
+          <p>Proveer madera y productos afines de la más alta calidad, ofreciendo soluciones integrales que garanticen durabilidad, estética y seguridad en cada proyecto.</p>
+        </div>
+        <div class="caja">
+          <h3>VISIÓN</h3>
+          <p>Ser la empresa líder en Bolivia en la comercialización de pisos, puertas y marcos de madera, reconocida por la excelencia en servicio, innovación de productos y compromiso con el desarrollo sostenible del sector maderero.</p>
+        </div>
+      </div>
+
+      <div class="botones-inicio">
+        <div class="boton-catalogo" onclick="mostrarSeccion('pisosCatalogo')">
+          <img src="imagenes/img39.jpeg" alt="Pisos - Maderas Benavides">
+          <p>Ver Pisos</p>
+        </div>
+        <div class="boton-catalogo" onclick="mostrarSeccion('puertasCatalogo')">
+          <img src="imagenes/img37.jpeg" alt="Puertas - Maderas Benavides">
+          <p>Ver Puertas</p>
+        </div>
+        <div class="boton-catalogo" onclick="mostrarSeccion('otrosCatalogo')">
+          <img src="imagenes/img35.jpeg" alt="Otros productos - Maderas Benavides">
+          <p>Ver Otros</p>
+        </div>
+        <div class="boton-catalogo" onclick="mostrarSeccion('nosotrosCatalogo')">
+          <img src="imagenes/img36.jpeg" alt="Nosotros - Maderas Benavides">
+          <p>Nosotros</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CATÁLOGO PISOS ===== -->
+
+    <section id="pisosCatalogo" style="display:none">
+      <h1 style="padding:0 50px 10px;color:var(--principal)">Catálogo de Pisos</h1>
+      <div class="catalogo">
+        <div class="producto">
+          <img src="imagenes/img45.jpeg" alt="Camaru">
+          <div class="info-producto">
+            <h3>CAMARU</h3>
+            <p><strong>Color:</strong> Amarillo pardo a pardo rojizo con finas vetas oscuras.</p>
+            <p><strong>Usos:</strong>Carpintería interior y exterior. Construcción.</p>
+            <p><strong>Especificaciones:</strong>Madera dura secada en hornos industriales con un porcentaje de humedad entre 10 a 12%.</p>
+            <p><strong>Caracteristicas:</strong>Resistencia a la flexion=1.780 kg/cm2. Resistencia a la compresion=680 kg/cm.</p>
+          </div>
+        </div>
+        <div class="producto">
+          <img src="imagenes/img40.jpeg" alt="Quina Quina">
+          <div class="info-producto">
+            <h3>QUINA QUINA</h3>
+            <p><strong>Color:</strong> Rojizo claro a marrón.</p>
+            <p><strong>Usos:</strong>Carpintería interior y exterior. Construcción.</p>
+            <p><strong>Especificaciones:</strong>Madera dura secada en hornos industriales con un porcentaje de humedad entre 10 a 12%.</p>
+            <p><strong>Caracteristicas:</strong>Resistencia a la flexion=1.143 kg/cm2. Resistencia a la compresion=780 kg/cm.</p>
+          </div>
+        </div>
+        <div class="producto">
+          <img src="imagenes/img42.jpeg" alt="Paquio">
+          <div class="info-producto">
+            <h3>PAQUIO</h3>
+            <p><strong>Color:</strong> Alburno marrón muy pálido.</p>
+            <p><strong>Usos:</strong>Carpintería interior y exterior. Construcción.</p>
+            <p><strong>Especificaciones:</strong>Madera dura secada en hornos industriales con un porcentaje de humedad entre 10 a 12%.</p>
+            <p><strong>Caracteristicas:</strong>Resistencia a la flexion=1.980 kg/cm2. Resistencia a la compresion=610 kg/cm.</p>
+          </div>
+        </div>
+        <div class="producto">
+          <img src="imagenes/img41.jpeg" alt="Garapa">
+          <div class="info-producto">
+            <h3>GARAPA</h3>
+            <p><strong>Color:</strong>Amarillo ocre con suaves y finas lineas</p>
+            <p><strong>Usos:</strong>Carpintería interior y exterior.</p>
+            <p><strong>Especificaciones:</strong>Madera dura secada en hornos industriales con un porcentaje de humedad entre 10 a 12%.</p>
+            <p><strong>Caracteristicas:</strong>Resistencia a la flexion=1.950 kg/cm2. Resistencia a la compresion=710 kg/cm.</p>
+          </div>
+        </div>
+        <div class="producto">
+          <img src="imagenes/img43.jpeg" alt="Tajibo">
+          <div class="info-producto">
+            <h3>TAJIBO</h3>
+            <p><strong>Color:</strong> Marron claro color duramen</p>
+            <p><strong>Usos:</strong>Carpintería interior y exterior.</p>
+            <p><strong>Especificaciones:</strong>Madera muy dura secada en hornos industriales con un porcentaje de humedad entre 10 a 12%.</p>
+            <p><strong>Caracteristicas:</strong>Resistencia a la flexion=1.650 kg/cm2. Resistencia a la compresion=970 kg/cm.</p>
+          </div>
+        </div>
+        <div class="producto">
+          <img src="imagenes/img44.jpeg" alt="Bitumbo">
+          <div class="info-producto">
+            <h3>BITUMBO</h3>
+            <p><strong>Color:</strong>Madera clara y natural</p>
+            <p><strong>Usos:</strong>Carpintería interior y exterior. </p>
+            <p><strong>Especificaciones:</strong>Madera muy dura secada en hornos industriales con un porcentaje de humedad entre 10 a 12%.</p>
+            <p><strong>Caracteristicas:</strong>Resistencia a la flexion=1.980 kg/cm2. Resistencia a la compresion=810 kg/cm.</p>
+          </div>
+        </div>
+        <div class="producto">
+          <img src="imagenes/img46.jpeg" alt="Decking">
+          <div class="info-producto">
+            <h3>DECKING</h3>
+            <p><strong>Color:</strong>Madera natural en tonos calidos.</p>
+            <p><strong>Usos:</strong>Ideal para terrazas, balcones y bordes de piscina</p>
+            <p><strong>Especificaciones:</strong>Tablas de 2-4 m de largo, 140-145 mm de ancho, 20-25 mm de espesor</p>
+            <p><strong>Caracteristicas:</strong>Resistente a la intemperie y humedad. Superficie antideslizante.</p>
+          </div>
+        </div>
+        <div class="producto">
+          <img src="imagenes/img56.jpeg" alt="Piso laminado">
+          <div class="info-producto">
+            <h3>Piso Laminado</h3>
+            <p><strong>Color:</strong> Tonos que imitan madera.</p>
+            <p><strong>Usos:</strong> Salas, dormitorios y oficinas</p>
+            <p><strong>Especificaciones:</strong> Piso flotante laminado tipo clic.</p>
+            <p><strong>Caracteristicas:</strong> Facil de instalar, resistente a rayones, economico.</p>
+          </div>
+        </div>
+        <div class="producto">
+          <img src="imagenes/img57.jpeg" alt="Piso vinilico">
+          <div class="info-producto">
+            <h3>Piso vinilico</h3>
+            <p><strong>Color:</strong></p>
+            <p><strong>Usos:</strong> Imitacion de madera en varios tonos.</p>
+            <p><strong>Especificaciones:</strong> Cocinas, baños, sotanos y areas humedas.</p>
+            <p><strong>Caracteristicas:</strong> Facil instalaciony limpieza, resistencia a humedad, economico.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+   
+
+    <!-- ===== CATÁLOGO PUERTAS ===== -->
+    <section id="puertasCatalogo" style="display:none">
+      <h1 style="padding:0 50px 10px;color:var(--principal)">Catálogo de Puertas</h1>
+      <div class="catalogo">
+        <div class="producto">
+          <img src="imagenes/img58.jpeg" alt="Puerta de madera masciza">
+          <div class="info-producto">
+            <h3>Puerta de madera masciza</h3>
+            <p><strong>Color:</strong> Natural de la madera (roble, nogal, caoba).</p>
+            <p><strong>Usos:</strong> Residencial, dormitorios, salas.</p>
+            <p><strong>Especificaciones:</strong> Hecha de una sola pieza de madera, alta durabilidad.</p>
+            <p><strong>Caracteristicas:</strong> Sólida, elegante, se puede lijar y barnizar.</p>
+          </div>
+        </div>
+        <div class="producto">
+          <img src="imagenes/img59.jpeg" alt="Puerta Contraplacada">
+          <div class="info-producto">
+            <h3>Puerta Contraplacada</h3>
+             <p><strong>Color:</strong> Tonos de madera o lacadas en blanco/negro.</p>
+            <p><strong>Usos:</strong>  Hogares y oficinas.</p>
+            <p><strong>Especificaciones:</strong> Núcleo de madera maciza con chapas de madera o MDF.</p>
+            <p><strong>Caracteristicas:</strong> Estable, ligera y resistente, diseño moderno.</p>
+          </div>
+        </div>
+        <div class="producto">
+          <img src="imagenes/img60.jpeg" alt="Puerta Laminada">
+          <div class="info-producto">
+            <h3>Puerta Laminada</h3>
+             <p><strong>Color:</strong> Imitación de madera o colores sólidos.</p>
+            <p><strong>Usos:</strong> Interiores de viviendas y oficinas.</p>
+            <p><strong>Especificaciones:</strong> Base de MDF con capa decorativa laminada.</p>
+            <p><strong>Caracteristicas:</strong> Económica, fácil de mantener y limpiar.</p>
+          </div>
+        </div>
+        <div class="producto">
+          <img src="imagenes/img61.jpeg" alt="Puerta de vidrio templado">
+          <div class="info-producto">
+            <h3>Puerta de vidrio templado</h3>
+             <p><strong>Color:</strong> Transparente, esmerilado o con tonos ahumados.</p>
+            <p><strong>Usos:</strong> Oficinas, salas, baños.</p>
+            <p><strong>Especificaciones:</strong> Vidrio templado de 8–12 mm, marco de aluminio o madera.</p>
+            <p><strong>Caracteristicas:</strong> Moderna, elegante, permite paso de luz, segura.</p>
+          </div>
+        </div>
+        <div class="producto">
+          <img src="imagenes/img62.jpeg" alt="Puerta de Metal">
+          <div class="info-producto">
+            <h3>Puerta de Metal</h3>
+             <p><strong>Color:</strong> Acero gris, negro o pintadas.</p>
+            <p><strong>Usos:</strong> Entrada principal, seguridad, industrial.</p>
+            <p><strong>Especificaciones:</strong> Hecha de acero o hierro, resistente a impactos.</p>
+            <p><strong>Caracteristicas:</strong> Muy segura, durable, resistente al clima.</p>
+          </div>
+        </div>
+        <div class="producto">
+          <img src="imagenes/img63.jpeg" alt="Puerta Corrediza">
+          <div class="info-producto">
+            <h3>Puerta Corrediza</h3>
+             <p><strong>Color:</strong>  Madera natural, laminada o vidrio.</p>
+            <p><strong>Usos:</strong> Dormitorios, closets, oficinas, espacios reducidos.</p>
+            <p><strong>Especificaciones:</strong> Sistema de rieles superior o inferior.</p>
+            <p><strong>Caracteristicas:</strong> Ahorra espacio, práctica, fácil de abrir/cerrar.</p>
+          </div>
+        </div>
+        <div class="producto">
+          <img src="imagenes/img64.jpeg" alt="Puerta Plegable">
+          <div class="info-producto">
+            <h3>Puerta Plegable</h3>
+             <p><strong>Color:</strong> Madera, laminada o PVC.</p>
+            <p><strong>Usos:</strong> Closets, divisiones de ambientes.</p>
+            <p><strong>Especificaciones:</strong> Paneles unidos con bisagras y guía superior.</p>
+            <p><strong>Caracteristicas:</strong> Compacta, funcional, fácil de instalar.</p>
+          </div>
+        </div>
+        <div class="producto">
+          <img src="imagenes/img65.jpeg" alt="Puerta Tambor">
+          <div class="info-producto">
+            <h3>Puerta Tambor</h3>
+             <p><strong>Color:</strong>  Laminados de madera o colores sólidos.</p>
+            <p><strong>Usos:</strong> Interiores de viviendas y oficinas.</p>
+            <p><strong>Especificaciones:</strong> Núcleo hueco con tablero MDF o HDF.</p>
+            <p><strong>Caracteristicas:</strong>  Ligera, económica, fácil de instalar, aislante acústico moderado.</p>
+          </div>
+        </div>
+        <div class="producto">
+          <img src="imagenes/img66.jpeg" alt="Puerta de PVC">
+          <div class="info-producto">
+            <h3>Puerta de PVC</h3>
+             <p><strong>Color:</strong>  Blanco, gris o madera imitativa.</p>
+            <p><strong>Usos:</strong> Baños, cocinas, exteriores protegidos.</p>
+            <p><strong>Especificaciones:</strong> Fabricada en PVC resistente al agua y humedad.</p>
+            <p><strong>Caracteristicas:</strong> Impermeable, ligera, fácil de limpiar, económica.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CATÁLOGO OTROS ===== -->
+
+    <section id="otrosCatalogo" style="display:none">
+      <h1 style="padding:0 50px 10px;color:var(--principal)">Catálogo de Otros</h1>
+      <div class="catalogo">
+        <div class="producto">
+          <img src="imagenes/img48.jpeg" alt="Zocalo de Madera">
+          <div class="info-producto">
+            <h3>Zocalo de Madera</h3>
+            <p><strong>Color:</strong> Tonos naturales claros y oscuros con acabado barnizado.</p>
+            <p><strong>Usos:</strong> Protege paredes y embellece interiores.</p>
+            <p><strong>Caracteristicas:</strong> Duradero, resistente y facil de instalar.</p>
+          </div>
+        </div>
+        <div class="producto">
+          <img src="imagenes/img49.jpeg" alt="Zocalo de Ceramica">
+          <div class="info-producto">
+            <h3>Zocalo de Ceramica</h3>
+            <p><strong>Color:</strong> Tonos tierra, rojizos y beige natural.</p>
+            <p><strong>Usos:</strong> Protege paredes de humedad y aporta estilo rustico o tradicional.</p>
+            <p><strong>Caracteristicas:</strong> Resistente, duradedo, facil de limpiar y de acabado natural.</p>
+          </div>
+        </div>
+        <div class="producto">
+          <img src="imagenes/img47.jpeg" alt="Zocalo de PVC">
+          <div class="info-producto">
+            <h3>Zocalo de PVC</h3>
+            <p><strong>Color:</strong> Blanco y tonos neutros, disponible en acabados lisos o imitacion madera.</p>
+            <p><strong>Usos:</strong> Protege paredes de la humedad y golpes</p>
+            <p><strong>Caracteristicas:</strong> Resistente al agua, durable, facil de instalar y de mantener.</p>
+          </div>
+        </div>
+
+
+
+        <div class="producto">
+          <img src="imagenes/img50.jpeg" alt="Peldaño revestido en madera">
+          <div class="info-producto">
+            <h3>Peldaño revestido en madera</h3>
+            <p><strong>Color:</strong> Tonos naturales calidos como miel.</p>
+            <p><strong>Usos:</strong> Ideal para escaleras interiores, aportando elegancia.</p>
+            <p><strong>Caracteristicas:</strong> Durable, antideslizante, facil de limpiar e instalar.</p>
+          </div>
+        </div>
+        <div class="producto">
+          <img src="imagenes/img55.jpeg" alt="Peldaño resvestido en ceramica">
+          <div class="info-producto">
+            <h3>Peldaño revestido en ceramica</h3>
+            <p><strong>Color:</strong> Variedad de tonos y texturas, desde neutros hasta colores vivos.</p>
+            <p><strong>Usos:</strong> Escaleras interiores y exteriores, resistente a humedad y transito,</p>
+            <p><strong>Caracteristicas:</strong> Duradero, facil de limpar y resistente al desgaste.</p>
+          </div>
+        </div>
+        <div class="producto">
+          <img src="imagenes/img51.jpeg" alt="Peldaño revestido en vinilo">
+          <div class="info-producto">
+            <h3>Peldaño revestido en vinilo</h3>
+            <p><strong>Color:</strong> Tonos neutros y madera, con acabados lisos o texturizados.</p>
+            <p><strong>Usos:</strong> Escaleeras interiores y zonas de alto transito, resistentes a humedad.</p>
+            <p><strong>Caracteristicas:</strong> Antideslizante, durable, facil de instalar y mantener.</p>
+          </div>
+        </div>
+
+
+
+        <div class="producto">
+          <img src="imagenes/img52.jpeg" alt="Peldaño flotante de madera">
+          <div class="info-producto">
+            <h3>Peldaño flotante de madera</h3>
+            <p><strong>Color:</strong> Tonos calidos naturales como miel, nogal y caoba.</p>
+            <p><strong>Usos:</strong>  Escaleras interiores modernas, aportando calidez y elegancia.</p>
+            <p><strong>Caracteristicas:</strong> Resistente, durable, facil de instalar y mantener.</p>
+          </div>
+        </div>
+        <div class="producto">
+          <img src="imagenes/img53.jpeg" alt="Peldaño flotante de metal">
+          <div class="info-producto">
+            <h3>Peldaño flotante de metal</h3>
+            <p><strong>Color:</strong> Acabados en negro, gris, acero inoxidable o pintado.</p>
+            <p><strong>Usos:</strong> Escaleras interiores o exteriores de estilo insdustrial o moderno.</p>
+            <p><strong>Caracteristicas:</strong> Resistente, durable, facil de mantener y de instalacion sencilla.</p>
+          </div>
+        </div>
+        <div class="producto">
+          <img src="imagenes/img54.jpeg" alt="Peldaño flotante de vidrio templado">
+          <div class="info-producto">
+            <h3>Peldaño flotante de vidrio templado</h3>
+            <p><strong>Color:</strong>  Transparente o ligeramente ahumado.</p>
+            <p><strong>Usos:</strong> Escaleras interiores modernas, minimalistas y de diseño elegante.</p>
+            <p><strong>Caracteristicas:</strong> Resistente, seguro, facil de limpiar y visualmente ligero.</p>
+          </div>
+        </div>
+
+
+      </div>
+    </section>
+</main>
+
+    
+     
+    <!-- ===== NOSOTROS ===== -->
+    <section id="nosotros">
+      <div class="info-nosotros">
+        <h2>Sobre Nosotros</h2>
+        <p><strong>Dirección:</strong> Av. 25 de abril Nº Zona San Carlos-Maderas Benavides-El Alto Bolivia</p>
+        <p><strong>Horario:</strong> Lunes a Sábado • 8:00 AM - 6:00 PM</p>
+        <p><strong>Teléfono:</strong> +591 65573127</p>
+         <p><strong>Teléfono:</strong> +591 78982444</p>
+        <p><strong>Email:</strong> contacto@maderasbenavides.com</p>
+        <p><strong>Atención:</strong> Asesoramiento técnico en selección de maderas y acabados; envíos y cotizaciones personalizadas.</p>
+        <p style="margin-top:10px;color:#666;font-size:0.95rem">Ofrecemos instalación, acabados y cortes a medida. Cotizaciones sin compromiso.</p>
+      </div>
+      <div class="mapa">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3805.341441016165!2d-66.1609478251094!3d-17.393423783482033!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93e37553b1a9f14f%3A0x9c4e86ddee03459f!2sCochabamba!5e0!3m2!1ses!2sbo!4v1700000000000"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div style="max-width:1100px;margin:0 auto">
+      <p style="margin:0;font-weight:600">© 2025 Maderas Benavides</p>
+      <div class="redes" style="margin-top:8px">
+        <a href="https://www.facebook.com/share/17cfo2N5yq/" target="_blank"><i class="fab fa-facebook"></i></a>
+        <a href="https://instagram.com/tuPagina" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/59165573127" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function mostrarSeccion(id){
+      document.querySelectorAll('main section').forEach(sec=>sec.style.display='none');
+      const s = document.getElementById(id);
+      if(s) s.style.display='block';
+      window.scrollTo({top:80, behavior:'smooth'});
+    }
+  </script>
+
+</body>
+</html>
